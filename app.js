@@ -144,6 +144,7 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined')
     MyDMU_AutoMarkV5: false,
     MyDMU_LocalMarkV3: false,
     MyDMU_PartyChatEnabled: false,
+    MyDMU_VoiceCalloutV2: false,
     MyDMU_StringNativeVfx: false,
     MyDMU_StringNativeVfxP1: false,
     MyDMU_StringNativeVfxP2: false,
@@ -198,6 +199,7 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined')
   const combatDisableKeys = new Set([
     'MyDMU_AutoMarkV5',
     'MyDMU_PartyChatEnabled',
+    'MyDMU_VoiceCalloutV2',
     'MyDMU_P1PoisonMarkV3',
     'MyDMU_P2TowerMarkV3',
     'MyDMU_P3MahjongMarkV3',
@@ -330,7 +332,7 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined')
     activeProfileId: initialLocalProfile.id,
     profiles: localConfigStore.profiles.map(({ id, name }) => ({ id, name })),
     safeDefaults: { ...safeEncounterConfig },
-    configSchemaVersion: 6,
+    configSchemaVersion: 7,
     features: { partyChatEnabled: true, combatHotApply: true },
     hasPendingChanges: false,
   };
@@ -379,7 +381,7 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined')
     let state = {
       ...encounterState,
       instanceId: demoInstanceId,
-      configSchemaVersion: 6,
+      configSchemaVersion: 7,
       features: { partyChatEnabled: true, combatHotApply: true },
       draftConfig: { ...draftConfig },
       activeProfileId,
