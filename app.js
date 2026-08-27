@@ -134,6 +134,9 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined')
   const groupStarts = new Set(['MT', 'H1', 'D1']);
   const demoMode = new URLSearchParams(window.location.search).get('demo') === '1';
   const storageKey = demoMode ? 'string-runtime-role-map-demo-v1' : 'string-runtime-role-map-v1';
+  const minimizedStorageKey = demoMode
+    ? 'string-runtime-overlay-minimized-demo-v1'
+    : 'string-runtime-overlay-minimized-v1';
   const configStorageKey = demoMode
     ? 'string-runtime-encounter-config-demo-v2'
     : 'string-runtime-encounter-config-v1';
@@ -257,6 +260,9 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined')
   const partySummary = document.getElementById('partySummary');
   const connectionState = document.getElementById('connectionState');
   const appShell = document.getElementById('appShell');
+  const minimizedPanel = document.getElementById('minimizedPanel');
+  const restoreButton = document.getElementById('restoreButton');
+  const minimizeButtons = [...document.querySelectorAll('[data-minimize-overlay]')];
   const viewTitle = document.getElementById('viewTitle');
   const rolesPanel = document.getElementById('rolesPanel');
   const configPanel = document.getElementById('configPanel');
@@ -291,6 +297,7 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined')
   let arrReplayPartyActive = false;
   let overlayConnected = false;
   let activeView = 'roles';
+  let minimized = readJson(minimizedStorageKey, false) === true;
   let activePhase = 'p1';
   let selectInteraction;
   let selectInteractionTimer;
@@ -2036,6 +2043,8 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined')
   }
 
   function currentLayoutMode() {
+    if (minimized)
+      return 'minimized';
     return activeView === 'config' ? 'config' : 'roles';
   }
 
@@ -2068,14 +2077,14 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined')
 
   function scheduleOverlayResizeRetry(resizeKey, requestSequence) {
     if (requestSequence !== resizeRequestSequence)
-      return;
+      return false;
     if (resizeRetryKey !== resizeKey) {
       resetOverlayResizeRetry();
       resizeRetryKey = resizeKey;
     }
     const retryDelays = [250, 500, 1000];
     if (resizeRetryAttempt >= retryDelays.length)
-      return;
+      return false;
     const delay = retryDelays[resizeRetryAttempt++];
     clearTimeout(resizeRetryTimer);
     resizeRetryTimer = window.setTimeout(() => {
@@ -2083,6 +2092,7 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined')
       if (requestSequence === resizeRequestSequence)
         scheduleOverlayResize(true);
     }, delay);
+    return true;
   }
 
   function updateDisconnectedResizeFallback() {
@@ -2093,6 +2103,17 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined')
     const clipped = natural.width > document.documentElement.clientWidth ||
       natural.height > document.documentElement.clientHeight;
     document.documentElement.classList.toggle('resize-fallback', clipped);
+  }
+
+  function restoreFromFailedMinimize(failureMessage) {
+    if (!minimized)
+      return;
+    minimized = false;
+    writeJson(minimizedStorageKey, false);
+    resizeErrorMessage = `无法缩小窗口：${failureMessage}；请确认 StringDownloader 已更新且 OverlayPlugin 可用。`;
+    if (activeView === 'config')
+      configError.textContent = resizeErrorMessage;
+    renderActiveView(true);
   }
 
   async function requestOverlayLayout(mode, requested, requestSequence, resizeKey) {
@@ -2133,8 +2154,11 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined')
     if (currentRequest && pendingResizeKey === resizeKey)
       pendingResizeKey = '';
     updateResizeFallback(mode, requested, result, requestSequence);
-    if (result?.ok !== true && currentRequest)
-      scheduleOverlayResizeRetry(resizeKey, requestSequence);
+    if (result?.ok !== true && currentRequest) {
+      const retryScheduled = scheduleOverlayResizeRetry(resizeKey, requestSequence);
+      if (!retryScheduled && mode === 'minimized')
+        restoreFromFailedMinimize(failureMessage);
+    }
   }
 
   function scheduleOverlayResize(resetFallback = false) {
@@ -2174,12 +2198,15 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined')
   }
 
   function renderActiveView(resetFallback = false) {
-    appShell.dataset.view = activeView;
-    rolesPanel.hidden = activeView !== 'roles';
-    configPanel.hidden = activeView !== 'config';
+    appShell.dataset.view = minimized ? 'minimized' : activeView;
+    minimizedPanel.hidden = !minimized;
+    rolesPanel.hidden = minimized || activeView !== 'roles';
+    configPanel.hidden = minimized || activeView !== 'config';
     rolesTab.classList.toggle('active', activeView === 'roles');
     configTab.classList.toggle('active', activeView === 'config');
-    viewTitle.textContent = activeView === 'config' ? '本次设置' : '职能分配';
+    viewTitle.textContent = minimized
+      ? '已最小化'
+      : activeView === 'config' ? '本次设置' : '职能分配';
     scheduleOverlayResize(resetFallback);
   }
 
@@ -2386,6 +2413,17 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined')
     closeCustomSelect();
     activeView = view === 'config' ? 'config' : 'roles';
     renderActiveView(true);
+  }
+
+  function setMinimized(nextMinimized) {
+    closeCustomSelect();
+    if (pointerDragState !== undefined)
+      clearPointerDrag();
+    minimized = nextMinimized === true;
+    writeJson(minimizedStorageKey, minimized);
+    renderActiveView(true);
+    if (minimized)
+      restoreButton.focus();
   }
 
   function setActivePhase(phase) {
@@ -3124,6 +3162,9 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined')
     defaultSortButton.addEventListener('click', defaultSort);
     rolesTab.addEventListener('click', () => setView('roles'));
     configTab.addEventListener('click', () => setView('config'));
+    for (const button of minimizeButtons)
+      button.addEventListener('click', () => setMinimized(true));
+    restoreButton.addEventListener('click', () => setMinimized(false));
     applyConfigButton.addEventListener('click', applyEncounterConfig);
     p2EightTowerPreset?.addEventListener('change', applyP2EightTowerPreset);
     for (const editor of roleOrderEditors)
@@ -3178,6 +3219,8 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined')
       defaultSort,
       setView,
       getActiveView: () => activeView,
+      setMinimized,
+      isMinimized: () => minimized,
       enterZone: (zoneId = dancingMadUltimateZoneId, zoneName = '妖星乱舞绝境战') =>
         handleZoneChanged({ zoneID: zoneId, zoneName }),
       setCombat: (inCombat) => handleCombatChanged({ detail: { inGameCombat: inCombat } }),

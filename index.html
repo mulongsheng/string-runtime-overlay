@@ -5,12 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>String 职能与本次设置</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./style.css?v=20260806-1">
+  <link rel="stylesheet" href="./style.css?v=20260826-1">
 </head>
 <body>
   <main id="appShell" class="shell" data-view="roles">
     <span id="viewTitle" class="sr-only">职能分配</span>
     <span id="partySummary" class="sr-only">等待小队数据</span>
+
+    <section id="minimizedPanel" class="minimized-panel" aria-label="已最小化" title="拖动外圈移动，点击按钮展开" hidden>
+      <button id="restoreButton" class="restore-button" type="button" title="展开职能悬浮窗" aria-label="展开职能悬浮窗">
+        <img src="./assets/icons/arrows-maximize.svg" alt="" aria-hidden="true">
+      </button>
+    </section>
 
     <section id="rolesPanel" class="view-panel roles-panel" aria-label="当前职能分配">
       <section class="role-board">
@@ -25,6 +31,9 @@
         <button id="configTab" class="icon-button settings-button" type="button" title="打开本次设置" aria-label="打开本次设置">
           <img src="./assets/icons/settings.svg" alt="" aria-hidden="true">
           <span id="configTabDot" class="tab-dot" aria-hidden="true"></span>
+        </button>
+        <button class="icon-button minimize-button" type="button" title="最小化悬浮窗" aria-label="最小化悬浮窗" data-minimize-overlay>
+          <img src="./assets/icons/minus.svg" alt="" aria-hidden="true">
         </button>
       </div>
 
@@ -46,6 +55,10 @@
           <span class="connection-dot" aria-hidden="true"></span>
           <span id="connectionState" class="state state-idle">未连接</span>
         </div>
+
+        <button class="icon-button config-minimize-button" type="button" title="最小化悬浮窗" aria-label="最小化悬浮窗" data-minimize-overlay>
+          <img src="./assets/icons/minus.svg" alt="" aria-hidden="true">
+        </button>
 
         <button id="rolesTab" class="back-button" type="button">返回</button>
 
@@ -471,6 +484,6 @@
     </div>
   </template>
 
-  <script src="./app.js?v=20260811-1"></script>
+  <script src="./app.js?v=20260826-1"></script>
 </body>
 </html>
