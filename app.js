@@ -148,38 +148,15 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined')
     MyDMU_LocalMarkV3: false,
     MyDMU_PartyChatEnabled: false,
     MyDMU_VoiceCalloutV2: false,
-    MyDMU_StringNativeVfx: false,
-    MyDMU_StringNativeVfxP1: false,
-    MyDMU_StringNativeVfxP2: false,
-    MyDMU_StringNativeVfxP3: false,
-    MyDMU_StringNativeVfxP4: false,
-    MyDMU_StringNativeVfxP5: false,
-    MyDMU_StringNativeVfxPersonalGuide: false,
     MyDMU_P1Callout: true,
     MyDMU_P1PoisonMarkV3: false,
-    MyDMU_P1BeamOrder: 'H2/H1/ST/MT/D1/D2/D3/D4',
-    MyDMU_P1Line23Strategy: 'mt_st',
-    MyDMU_P1TeleportStrategy: 'standard',
     MyDMU_P2TowerMarkV3: false,
     MyDMU_P2Pair2222IdleOddMode: 'role',
     MyDMU_P2OddStrategy: 'original',
-    MyDMU_P2UseBbyPos: false,
-    MyDMU_P2EndTowerStrategy: 'north',
-    MyDMU_P2TrineDrawMode: 'preview',
     MyDMU_P2TowerCallout: false,
     MyDMU_P2ActionCallout: true,
     MyDMU_P3MahjongMarkV3: false,
     MyDMU_P3TargetMarkV3: false,
-    MyDMU_P3FireBuffOrder: 'MT/ST/H1/H2/D1/D2/D3/D4',
-    MyDMU_P3SuperJumpBait: 'D3',
-    MyDMU_P3KnockbackStrategy: 'thht',
-    MyDMU_P3SlapRoleSectors: false,
-    MyDMU_P3SlapRouteArrow: false,
-    MyDMU_P3Attack1DoubleTether: false,
-    MyDMU_P3Stop2DoubleTether: false,
-    MyDMU_P3TowerStrategy: 'nocchh',
-    MyDMU_P3TowerHeading: 'heel',
-    MyDMU_P3TowerFrame: 'boss',
     MyDMU_P3TargetFirstPriority: 'D1/D2/D3/D4/MT/ST/H2/H1',
     MyDMU_P3TargetSecondPriority: 'D1/D2/D3/D4/MT/ST/H2/H1',
     MyDMU_P3TargetThirdPriority: 'MT/ST/D1/D2/D3/D4/H2/H1',
@@ -187,17 +164,8 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined')
     MyDMU_P3ActionCallout: true,
     MyDMU_P4BuffMarkV3: false,
     MyDMU_P4BuffChat: true,
-    MyDMU_P4BuffChatChannel: 'e',
-    MyDMU_P4ElementSpreadStrategy: 'd_left',
-    MyDMU_P4EyeStrategy: 'fixed',
     MyDMU_P5MitigationAlert: true,
     MyDMU_P5SymphonySpreadScheme: 'regular',
-    MyDMU_P5SymphonyOrder: 'H2/D2/D4/ST/MT/D3/H1/D1',
-    MyDMU_P5MitigationChannel: 'e',
-    MyDMU_P5GroundFireCount: '3',
-    MyDMU_P5GroundFireGuideEnabled: false,
-    MyDMU_P5ForsakenGuideEnabled: false,
-    MyDMU_P5ForsakenStart: '1',
   };
   const combatDisableKeys = new Set([
     'MyDMU_AutoMarkV5',
@@ -214,15 +182,6 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined')
     'MyDMU_P3TargetSecondPriority',
     'MyDMU_P3TargetThirdPriority',
   ]);
-  const completeRoleOrderConfigKeys = new Set([
-    'MyDMU_P1BeamOrder',
-    'MyDMU_P3FireBuffOrder',
-    'MyDMU_P5SymphonyOrder',
-  ]);
-  const hiddenSelectValues = {
-    MyDMU_P4BuffChatChannel: new Set(['e', 'p']),
-    MyDMU_P5MitigationChannel: new Set(['e', 'p']),
-  };
   const priorityGroupRoles = {
     T: ['MT', 'ST'],
     H: ['H1', 'H2'],
@@ -283,9 +242,7 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined')
   const phasePanels = [...document.querySelectorAll('[data-phase-panel]')];
   const priorityEditors = [...document.querySelectorAll('[data-priority-editor]')];
   const prioritySets = [...document.querySelectorAll('[data-priority-set]')];
-  const roleOrderEditors = [...document.querySelectorAll('[data-role-order-editor]')];
   const priorityEditorStates = new WeakMap();
-  const roleOrderEditorStates = new WeakMap();
   let localConfigStore = readLocalConfigStore();
   const initialLocalProfile = getLocalActiveProfile(localConfigStore);
 
@@ -294,7 +251,6 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined')
   let pendingBroadcastTimer;
   let pointerDragState;
   let currentPlayerName = '';
-  let arrReplayPartyActive = false;
   let overlayConnected = false;
   let activeView = 'roles';
   let minimized = readJson(minimizedStorageKey, false) === true;
@@ -339,7 +295,7 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined')
     activeProfileId: initialLocalProfile.id,
     profiles: localConfigStore.profiles.map(({ id, name }) => ({ id, name })),
     safeDefaults: { ...safeEncounterConfig },
-    configSchemaVersion: 7,
+    configSchemaVersion: 9,
     features: { partyChatEnabled: true, combatHotApply: true },
     hasPendingChanges: false,
   };
@@ -388,7 +344,7 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined')
     let state = {
       ...encounterState,
       instanceId: demoInstanceId,
-      configSchemaVersion: 7,
+      configSchemaVersion: 9,
       features: { partyChatEnabled: true, combatHotApply: true },
       draftConfig: { ...draftConfig },
       activeProfileId,
@@ -775,12 +731,6 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined')
       const maximumLength = Number(control.maxLength);
       normalized[key] = maximumLength > 0 ? text.slice(0, maximumLength) : text;
     }
-    for (const [key, values] of Object.entries(hiddenSelectValues)) {
-      if (!values.has(normalized[key]))
-        normalized[key] = values.has(canonicalFallback?.[key])
-          ? canonicalFallback[key]
-          : safeEncounterConfig[key];
-    }
     return normalized;
   }
 
@@ -1022,117 +972,6 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined')
     detail.replaceChildren(label, roleTrack);
   }
 
-  function renderRoleOrderEditor(editor, value) {
-    const input = editor.querySelector('[data-config-key]');
-    const previousState = roleOrderEditorStates.get(editor);
-    const state = value === undefined && previousState !== undefined
-      ? previousState
-      : parsePriorityEditorState(value ?? input.value, previousState);
-    roleOrderEditorStates.set(editor, state);
-    input.value = serializePriorityEditorState(state);
-    renderGroupTrack(editor.querySelector('.role-order-track'), state, 'orderGroup');
-    renderRoleDetail(editor.querySelector('.role-order-detail'), state, 'orderRole');
-  }
-
-  function commitRoleOrderEditor(editor, focusSelector) {
-    const state = roleOrderEditorStates.get(editor);
-    const input = editor.querySelector('[data-config-key]');
-    input.value = serializePriorityEditorState(state);
-    renderRoleOrderEditor(editor);
-    input.dispatchEvent(new Event('change', { bubbles: true }));
-    if (focusSelector !== undefined)
-      editor.querySelector(focusSelector)?.focus();
-  }
-
-  function setupRoleOrderEditor(editor) {
-    editor.addEventListener('click', (event) => {
-      if (consumeSuppressedPriorityClick(editor, event))
-        return;
-      const groupChip = event.target.closest?.('[data-order-group]') ?? null;
-      if (groupChip === null || groupChip.disabled)
-        return;
-      const state = roleOrderEditorStates.get(editor);
-      const group = groupChip.dataset.orderGroup;
-      state.selectedGroup = state.selectedGroup === group ? undefined : group;
-      renderRoleOrderEditor(editor);
-      if (state.selectedGroup !== undefined)
-        editor.querySelector(`[data-order-group="${group}"]`)?.focus();
-    });
-    setupPriorityPointerReorder(
-      editor,
-      (target) => {
-        const roleChip = target.closest?.('[data-order-role]') ?? null;
-        if (roleChip !== null) {
-          return {
-            element: roleChip,
-            kind: 'role',
-            value: roleChip.dataset.orderRole,
-            group: priorityRoleGroups[roleChip.dataset.orderRole],
-          };
-        }
-        const groupChip = target.closest?.('[data-order-group]') ?? null;
-        return groupChip === null
-          ? undefined
-          : { element: groupChip, kind: 'group', value: groupChip.dataset.orderGroup };
-      },
-      (target, source) => {
-        if (source.kind === 'group')
-          return target?.closest?.('[data-order-group]') ?? null;
-        const roleTarget = target?.closest?.('[data-order-role]') ?? null;
-        return roleTarget !== null &&
-          priorityRoleGroups[roleTarget.dataset.orderRole] === source.group
-          ? roleTarget
-          : null;
-      },
-      (source, target) => {
-        const state = roleOrderEditorStates.get(editor);
-        if (source.kind === 'group') {
-          const fromIndex = state.groups.indexOf(source.value);
-          const toIndex = state.groups.indexOf(target.dataset.orderGroup);
-          if (moveOrderItem(state.groups, fromIndex, toIndex))
-            commitRoleOrderEditor(editor, `[data-order-group="${source.value}"]`);
-          return;
-        }
-        const roleOrder = state.roleOrders[source.group];
-        const fromIndex = roleOrder.indexOf(source.value);
-        const toIndex = roleOrder.indexOf(target.dataset.orderRole);
-        if (moveOrderItem(roleOrder, fromIndex, toIndex))
-          commitRoleOrderEditor(editor, `[data-order-role="${source.value}"]`);
-      },
-    );
-    editor.addEventListener('keydown', (event) => {
-      if (!['ArrowLeft', 'ArrowRight'].includes(event.key))
-        return;
-      const state = roleOrderEditorStates.get(editor);
-      const groupChip = event.target.closest?.('[data-order-group]') ?? null;
-      const roleChip = event.target.closest?.('[data-order-role]') ?? null;
-      const direction = event.key === 'ArrowLeft' ? -1 : 1;
-      if (groupChip !== null) {
-        const fromIndex = state.groups.indexOf(groupChip.dataset.orderGroup);
-        if (!moveOrderItem(state.groups, fromIndex, fromIndex + direction))
-          return;
-        event.preventDefault();
-        commitRoleOrderEditor(
-          editor,
-          `[data-order-group="${groupChip.dataset.orderGroup}"]`,
-        );
-        return;
-      }
-      if (roleChip === null)
-        return;
-      const group = priorityRoleGroups[roleChip.dataset.orderRole];
-      const roleOrder = state.roleOrders[group];
-      const fromIndex = roleOrder.indexOf(roleChip.dataset.orderRole);
-      if (!moveOrderItem(roleOrder, fromIndex, fromIndex + direction))
-        return;
-      event.preventDefault();
-      commitRoleOrderEditor(
-        editor,
-        `[data-order-role="${roleChip.dataset.orderRole}"]`,
-      );
-    });
-  }
-
   function renderPriorityEditor(editor, value) {
     const input = editor.querySelector('[data-config-key]');
     const previousState = priorityEditorStates.get(editor);
@@ -1337,17 +1176,15 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined')
     });
   }
 
-  function syncOrderEditors(values) {
-    for (const editor of roleOrderEditors)
-      renderRoleOrderEditor(editor, values?.[editor.dataset.roleOrderEditor]);
+  function syncPriorityEditors(values) {
     for (const editor of priorityEditors)
       renderPriorityEditor(editor, values?.[editor.dataset.priorityEditor]);
     for (const prioritySet of prioritySets)
       renderPrioritySetMaster(prioritySet);
   }
 
-  function setOrderEditorsDisabled(disabled) {
-    for (const editor of [...roleOrderEditors, ...priorityEditors, ...prioritySets]) {
+  function setPriorityEditorsDisabled(disabled) {
+    for (const editor of [...priorityEditors, ...prioritySets]) {
       editor.classList.toggle('disabled', disabled);
       for (const button of editor.querySelectorAll('button')) {
         button.disabled = disabled;
@@ -1358,8 +1195,6 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined')
 
   function normalizeLocalConfigForSave(input, fallback = safeEncounterConfig) {
     const normalized = normalizeLocalConfig(input, fallback);
-    for (const key of completeRoleOrderConfigKeys)
-      normalized[key] = normalizeRoleSequence(input?.[key] ?? normalized[key], key, true);
     for (const key of priorityConfigKeys)
       normalized[key] = normalizeRoleSequence(input?.[key] ?? normalized[key], key, false);
     return normalized;
@@ -1957,44 +1792,12 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined')
     pendingBroadcastTimer = setTimeout(broadcast, 120);
   }
 
-  function normalizeArrReplayParty(rawParty, requireFullParty) {
-    if (!Array.isArray(rawParty) || rawParty.length > 8)
-      return;
-    const members = rawParty
-      .map(normalizeMember)
-      .filter((member) => member.inParty && member.name !== '' && getJobGroup(member.job) !== undefined);
-    if (members.length !== rawParty.length || requireFullParty && members.length !== 8)
-      return;
-    const ids = members.map((member) => `${member.id}`.trim().toUpperCase().replace(/^0X/u, ''));
-    const names = members.map((member) => member.name);
-    if (ids.some((id) => !/^1[0-9A-F]{7}$/u.test(id)) ||
-        new Set(ids).size !== ids.length || new Set(names).size !== names.length)
-      return;
-    if (requireFullParty) {
-      const groups = members.map((member) => getJobGroup(member.job));
-      if (groups.filter((group) => group === 'tank').length !== 2 ||
-          groups.filter((group) => group === 'healer').length !== 2 ||
-          groups.filter((group) => group === 'dps').length !== 4)
-        return;
-    }
-    return members.map((member, index) => ({ ...member, id: ids[index] }));
-  }
-
   function handleBroadcastMessage(message) {
     const text = message?.msg?.text;
     if ((message?.source === 'stringUserJS' || message?.source === 'soumaUserJS') &&
         text === 'requestData') {
       broadcast();
-      return;
     }
-    if (message?.source !== 'stringUserJS' || message?.msg?.type !== 'arrReplayParty' ||
-        typeof message.msg.active !== 'boolean')
-      return;
-    const nextParty = normalizeArrReplayParty(message.msg.party, message.msg.active);
-    if (nextParty === undefined)
-      return;
-    arrReplayPartyActive = message.msg.active;
-    setParty(nextParty);
   }
 
   function handlePrimaryPlayer(event) {
@@ -2359,7 +2162,7 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined')
     trigger.setAttribute('aria-controls', options.id);
     root.append(trigger, options);
 
-    select.classList.add('native-select-model');
+    select.classList.add('select-model');
     select.tabIndex = -1;
     select.setAttribute('aria-hidden', 'true');
     select.insertAdjacentElement('afterend', root);
@@ -2449,7 +2252,7 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined')
         control.value = value;
     }
     syncP2EightTowerPreset(values);
-    syncOrderEditors(values);
+    syncPriorityEditors(values);
     syncCustomSelects([...configControls, p2EightTowerPreset].filter(Boolean));
     configFormInitialized = true;
     configDirty = false;
@@ -2479,22 +2282,6 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined')
       p2EightTowerPreset.value = p2EightTowerPresetFor(values);
       syncCustomSelect(p2EightTowerPreset);
     }
-  }
-
-  function applyP3TowerPresetAxes() {
-    const strategy = configControlByKey.MyDMU_P3TowerStrategy?.value;
-    const mapping = {
-      nocchh: ['heel', 'arena'],
-      daohuo: ['heel', 'boss'],
-    }[strategy];
-    if (mapping === undefined)
-      return;
-    const heading = configControlByKey.MyDMU_P3TowerHeading;
-    const frame = configControlByKey.MyDMU_P3TowerFrame;
-    heading.value = mapping[0];
-    frame.value = mapping[1];
-    syncCustomSelect(heading);
-    syncCustomSelect(frame);
   }
 
   function applyP2EightTowerPreset() {
@@ -2544,7 +2331,7 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined')
     }
     if (p2EightTowerPreset !== null)
       p2EightTowerPreset.disabled = !editable;
-    setOrderEditorsDisabled(!editable);
+    setPriorityEditorsDisabled(!editable);
     applyConfigButton.disabled = !editable;
     syncCustomSelects([...configControls, p2EightTowerPreset].filter(Boolean));
     applyConfigButton.textContent = configBackendAvailable && encounterState.inEncounter
@@ -3167,8 +2954,6 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined')
     restoreButton.addEventListener('click', () => setMinimized(false));
     applyConfigButton.addEventListener('click', applyEncounterConfig);
     p2EightTowerPreset?.addEventListener('change', applyP2EightTowerPreset);
-    for (const editor of roleOrderEditors)
-      setupRoleOrderEditor(editor);
     for (const editor of priorityEditors)
       setupPriorityEditor(editor);
     for (const prioritySet of prioritySets)
@@ -3187,8 +2972,6 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined')
           void disableCombatOption(control);
           return;
         }
-        if (control.dataset.configKey === 'MyDMU_P3TowerStrategy')
-          applyP3TowerPresetAxes();
         syncP2EightTowerPreset();
         scheduleDraftSave();
       });
@@ -3244,10 +3027,7 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined')
     renderActiveView(true);
     connectionState.textContent = '连接中';
     connectionState.className = 'state state-pending';
-    window.addOverlayListener('PartyChanged', (event) => {
-      if (!arrReplayPartyActive)
-        setParty(event.party);
-    });
+    window.addOverlayListener('PartyChanged', (event) => setParty(event.party));
     window.addOverlayListener('ChangePrimaryPlayer', handlePrimaryPlayer);
     window.addOverlayListener('BroadcastMessage', handleBroadcastMessage);
     window.addOverlayListener('StringConfigChanged', handleStringConfigChanged);

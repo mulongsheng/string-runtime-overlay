@@ -84,14 +84,6 @@
             </div>
             <div class="general-grid">
               <label class="toggle-row">
-                <span><strong>原生绘图</strong><small>String Native 总开关</small></span>
-                <input type="checkbox" data-config-key="MyDMU_StringNativeVfx">
-              </label>
-              <label class="toggle-row">
-                <span><strong>个人路线</strong><small>只显示本人的引导</small></span>
-                <input type="checkbox" data-config-key="MyDMU_StringNativeVfxPersonalGuide">
-              </label>
-              <label class="toggle-row">
                 <span><strong>自动标点</strong><small>标点功能总开关</small></span>
                 <input type="checkbox" data-config-key="MyDMU_AutoMarkV5">
               </label>
@@ -127,6 +119,29 @@
                 <label class="field-row">
                   <span class="field-label"><strong>八轮塔标点</strong><small>按每轮 4 人分组自动标记</small></span>
                   <input type="checkbox" data-config-key="MyDMU_P2TowerMarkV3">
+                </label>
+                <label class="field-row field-select">
+                  <span class="field-label"><strong>八轮塔快捷方案</strong><small>快捷设置下方两个精确策略轴</small></span>
+                  <select id="p2EightTowerPreset">
+                    <option value="role_fixed">职能固定</option>
+                    <option value="fan_steel">扇左钢右</option>
+                    <option value="uptime">职能固定近战优化</option>
+                    <option value="custom" disabled>自定义组合（由下方两轴识别）</option>
+                  </select>
+                </label>
+                <label class="field-row field-select">
+                  <span class="field-label"><strong>八轮塔闲人左右分组</strong></span>
+                  <select data-config-key="MyDMU_P2Pair2222IdleOddMode">
+                    <option value="role">TN 左，DPS 右</option>
+                    <option value="cone">扇形左，钢铁右</option>
+                  </select>
+                </label>
+                <label class="field-row field-select">
+                  <span class="field-label"><strong>八轮塔奇数轮站位</strong></span>
+                  <select data-config-key="MyDMU_P2OddStrategy">
+                    <option value="original">原版：分摊在两侧</option>
+                    <option value="melee">近战优化：分摊在前</option>
+                  </select>
                 </label>
               </div>
 
@@ -228,224 +243,6 @@
                 <label class="field-row">
                   <span class="field-label"><strong>减伤提示</strong><small>显示 P5 关键减伤提醒</small></span>
                   <input type="checkbox" data-config-key="MyDMU_P5MitigationAlert">
-                </label>
-              </div>
-            </section>
-
-            <section class="feature-section drawing-section" aria-labelledby="drawingTitle">
-              <div class="feature-heading">
-                <h2 id="drawingTitle">绘图与引导</h2>
-              </div>
-
-              <div class="feature-phase" data-phase-panel="p1">
-                <label class="field-row">
-                  <span class="field-label"><strong>P1 原生绘图</strong><small>显示本阶段的原生机制绘图</small></span>
-                  <input type="checkbox" data-config-key="MyDMU_StringNativeVfxP1">
-                </label>
-                <div class="field-row role-order-row">
-                  <span class="field-label"><strong>激光 / 四塔职能顺序</strong><small>拖动 T / D / N；点分组调整组内顺序</small></span>
-                  <div class="role-order-editor" data-role-order-editor="MyDMU_P1BeamOrder" aria-label="激光和四塔职能顺序">
-                    <div class="role-order-track"></div>
-                    <div class="role-order-detail" hidden></div>
-                    <input type="hidden" data-config-key="MyDMU_P1BeamOrder">
-                  </div>
-                </div>
-                <label class="field-row field-select">
-                  <span class="field-label"><strong>二、三连线方案</strong></span>
-                  <select data-config-key="MyDMU_P1Line23Strategy">
-                    <option value="mt_st">MT 组上 / ST 组下</option>
-                    <option value="tank_ranged">T 远上 / 奶近下</option>
-                  </select>
-                </label>
-                <label class="field-row field-select">
-                  <span class="field-label"><strong>传送站位方案</strong></span>
-                  <select data-config-key="MyDMU_P1TeleportStrategy">
-                    <option value="standard">标准站位</option>
-                    <option value="sushi_melee">混乱外 / 睡眠内</option>
-                  </select>
-                </label>
-              </div>
-
-              <div class="feature-phase" data-phase-panel="p2" hidden>
-                <label class="field-row">
-                  <span class="field-label"><strong>P2 原生绘图</strong><small>显示本阶段的原生机制绘图</small></span>
-                  <input type="checkbox" data-config-key="MyDMU_StringNativeVfxP2">
-                </label>
-                <label class="field-row field-select">
-                  <span class="field-label"><strong>八轮塔快捷方案</strong><small>快捷设置下方两个精确策略轴</small></span>
-                  <select id="p2EightTowerPreset">
-                    <option value="role_fixed">职能固定</option>
-                    <option value="fan_steel">扇左钢右</option>
-                    <option value="uptime">职能固定近战优化</option>
-                    <option value="custom" disabled>自定义组合（由下方两轴识别）</option>
-                  </select>
-                </label>
-                <label class="field-row field-select">
-                  <span class="field-label"><strong>八轮塔闲人左右分组</strong></span>
-                  <select data-config-key="MyDMU_P2Pair2222IdleOddMode">
-                    <option value="role">TN 左，DPS 右</option>
-                    <option value="cone">扇形左，钢铁右</option>
-                  </select>
-                </label>
-                <label class="field-row field-select">
-                  <span class="field-label"><strong>八轮塔奇数轮站位</strong></span>
-                  <select data-config-key="MyDMU_P2OddStrategy">
-                    <option value="original">原版：分摊在两侧</option>
-                    <option value="melee">近战优化：分摊在前</option>
-                  </select>
-                </label>
-                <label class="field-row">
-                  <span class="field-label"><strong>八轮塔宝宝椅站位</strong><small>使用 U7b v1.0.1 坐标，默认关闭</small></span>
-                  <input type="checkbox" data-config-key="MyDMU_P2UseBbyPos">
-                </label>
-                <label class="field-row field-select">
-                  <span class="field-label"><strong>末轮塔后站位</strong></span>
-                  <select data-config-key="MyDMU_P2EndTowerStrategy">
-                    <option value="north">去 A 点方向</option>
-                    <option value="between">去两塔之间</option>
-                  </select>
-                </label>
-                <label class="field-row field-select">
-                  <span class="field-label"><strong>异三角绘制范围</strong></span>
-                  <select data-config-key="MyDMU_P2TrineDrawMode">
-                    <option value="preview">当前和下次预览</option>
-                    <option value="current">只画当前一次</option>
-                  </select>
-                </label>
-              </div>
-
-              <div class="feature-phase" data-phase-panel="p3" hidden>
-                <label class="field-row">
-                  <span class="field-label"><strong>P3 原生绘图</strong><small>显示本阶段的原生机制绘图</small></span>
-                  <input type="checkbox" data-config-key="MyDMU_StringNativeVfxP3">
-                </label>
-                <div class="field-row role-order-row">
-                  <span class="field-label"><strong>火 Buff 优先级</strong><small>拖动 T / D / N；点分组调整组内顺序</small></span>
-                  <div class="role-order-editor" data-role-order-editor="MyDMU_P3FireBuffOrder" aria-label="火 Buff 优先级">
-                    <div class="role-order-track"></div>
-                    <div class="role-order-detail" hidden></div>
-                    <input type="hidden" data-config-key="MyDMU_P3FireBuffOrder">
-                  </div>
-                </div>
-                <label class="field-row field-select">
-                  <span class="field-label"><strong>超级跳诱导</strong></span>
-                  <select data-config-key="MyDMU_P3SuperJumpBait">
-                    <option value="D3">D3 诱导</option>
-                    <option value="D4">D4 诱导</option>
-                  </select>
-                </label>
-                <label class="field-row field-select">
-                  <span class="field-label"><strong>击退站位方案</strong></span>
-                  <select data-config-key="MyDMU_P3KnockbackStrategy">
-                    <option value="thht">THHT 站位</option>
-                    <option value="hth">HTH 站位</option>
-                    <option value="all">8 人一起</option>
-                  </select>
-                </label>
-                <label class="field-row">
-                  <span class="field-label"><strong>响亮亮耳光范围绘图</strong><small>显示职业分区范围提示</small></span>
-                  <input type="checkbox" data-config-key="MyDMU_P3SlapRoleSectors">
-                </label>
-                <label class="field-row">
-                  <span class="field-label"><strong>响亮亮耳光站位箭头</strong><small>显示个人站位引导箭头</small></span>
-                  <input type="checkbox" data-config-key="MyDMU_P3SlapRouteArrow">
-                </label>
-                <label class="field-row">
-                  <span class="field-label"><strong>一运攻击 1 双线预引导</strong></span>
-                  <input type="checkbox" data-config-key="MyDMU_P3Attack1DoubleTether">
-                </label>
-                <label class="field-row">
-                  <span class="field-label"><strong>二运止步 2 双线预引导</strong></span>
-                  <input type="checkbox" data-config-key="MyDMU_P3Stop2DoubleTether">
-                </label>
-                <label class="field-row field-select">
-                  <span class="field-label"><strong>踩塔方案</strong></span>
-                  <select data-config-key="MyDMU_P3TowerStrategy">
-                    <option value="nocchh">CCHH</option>
-                    <option value="daohuo">盗火站位</option>
-                  </select>
-                </label>
-                <label class="field-row field-select">
-                  <span class="field-label"><strong>踩塔 12 点</strong></span>
-                  <select data-config-key="MyDMU_P3TowerHeading">
-                    <option value="heel">脚跟方向（Boss 背后）</option>
-                    <option value="toe">脚尖方向（Boss 面前）</option>
-                  </select>
-                </label>
-                <label class="field-row field-select">
-                  <span class="field-label"><strong>踩塔左右基准</strong></span>
-                  <select data-config-key="MyDMU_P3TowerFrame">
-                    <option value="boss">面基（Boss 相对）</option>
-                    <option value="arena">场基（场地相对）</option>
-                  </select>
-                </label>
-              </div>
-
-              <div class="feature-phase" data-phase-panel="p4" hidden>
-                <label class="field-row">
-                  <span class="field-label"><strong>P4 原生绘图</strong><small>显示本阶段的原生机制绘图</small></span>
-                  <input type="checkbox" data-config-key="MyDMU_StringNativeVfxP4">
-                </label>
-                <label class="field-row field-select">
-                  <span class="field-label"><strong>元素散开方案</strong></span>
-                  <select data-config-key="MyDMU_P4ElementSpreadStrategy">
-                    <option value="d_left">D 左 / TH 右</option>
-                    <option value="tn_left">TH 左 / D 右</option>
-                  </select>
-                </label>
-                <label class="field-row field-select">
-                  <span class="field-label"><strong>眼睛引导方案</strong></span>
-                  <select data-config-key="MyDMU_P4EyeStrategy">
-                    <option value="fixed">盗火固定式</option>
-                    <option value="eyes_in">眼进，人群出</option>
-                    <option value="crowd_static">眼动，人群前后</option>
-                    <option value="off">关闭个人站位引导</option>
-                  </select>
-                </label>
-              </div>
-
-              <div class="feature-phase" data-phase-panel="p5" hidden>
-                <label class="field-row">
-                  <span class="field-label"><strong>P5 原生绘图</strong><small>显示本阶段的原生机制绘图</small></span>
-                  <input type="checkbox" data-config-key="MyDMU_StringNativeVfxP5">
-                </label>
-                <div class="field-row role-order-row">
-                  <span class="field-label"><strong>交响曲八方职能顺序</strong><small>从 C（下）开始逆时针；点分组细调</small></span>
-                  <div class="role-order-editor" data-role-order-editor="MyDMU_P5SymphonyOrder" aria-label="交响曲八方职能顺序">
-                    <div class="role-order-track"></div>
-                    <div class="role-order-detail" hidden></div>
-                    <input type="hidden" data-config-key="MyDMU_P5SymphonyOrder">
-                  </div>
-                </div>
-                <label class="field-row field-select">
-                  <span class="field-label"><strong>地火预显数量</strong><small>控制提前显示的连续地火枚数</small></span>
-                  <select data-config-key="MyDMU_P5GroundFireCount">
-                    <option value="0">不预显</option>
-                    <option value="1">预显 1 枚</option>
-                    <option value="2">预显 2 枚</option>
-                    <option value="3">预显 3 枚</option>
-                    <option value="4">预显 4 枚</option>
-                    <option value="5">预显 5 枚</option>
-                    <option value="6">预显 6 枚</option>
-                    <option value="7">预显完整 7 枚</option>
-                  </select>
-                </label>
-                <label class="field-row">
-                  <span class="field-label"><strong>地火两步法个人引导</strong><small>危险圆始终独立绘制</small></span>
-                  <input type="checkbox" data-config-key="MyDMU_P5GroundFireGuideEnabled">
-                </label>
-                <label class="field-row">
-                  <span class="field-label"><strong>遗弃末世个人引导</strong><small>需同时开启总开关、P5 与个人路线</small></span>
-                  <input type="checkbox" data-config-key="MyDMU_P5ForsakenGuideEnabled">
-                </label>
-                <label class="field-row field-select">
-                  <span class="field-label"><strong>遗弃末世起始方向</strong><small>第 1 波站位，后续每波顺时针旋转</small></span>
-                  <select data-config-key="MyDMU_P5ForsakenStart">
-                    <option value="1">左下：4</option>
-                    <option value="2">右下：3</option>
-                    <option value="3">右上：2</option>
-                    <option value="4">左上：1</option>
-                  </select>
                 </label>
                 <label class="field-row field-select">
                   <span class="field-label"><strong>疯狂交响曲站位</strong></span>

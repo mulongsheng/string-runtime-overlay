@@ -460,7 +460,7 @@ html.role-drag-active * {
 
 /* Shared custom select */
 
-.native-select-model {
+.select-model {
   display: none !important;
 }
 
@@ -1005,17 +1005,10 @@ input[type="checkbox"]:disabled {
   padding-bottom: 10px;
 }
 
-.role-order-row {
-  grid-template-columns: minmax(164px, 0.82fr) minmax(280px, 1.18fr);
-}
-
-.role-order-editor,
 .priority-editors {
   min-width: 0;
 }
 
-.role-order-track,
-.role-order-detail,
 .priority-master-track,
 .priority-track,
 .priority-role-track {
@@ -1024,13 +1017,6 @@ input[type="checkbox"]:disabled {
   min-width: 0;
 }
 
-.role-order-editor {
-  display: grid;
-  justify-items: end;
-  gap: 6px;
-}
-
-.role-order-track,
 .priority-master-track {
   justify-content: flex-end;
 }
@@ -1182,8 +1168,7 @@ input[type="checkbox"]:disabled {
   justify-content: flex-start;
 }
 
-.priority-detail,
-.role-order-detail {
+.priority-detail {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
@@ -1199,15 +1184,10 @@ input[type="checkbox"]:disabled {
   grid-column: 2 / -1;
 }
 
-.role-order-detail {
-  justify-self: end;
-}
-
 .priority-role-track {
   justify-content: flex-start;
 }
 
-.role-order-editor.disabled,
 .priority-editor.disabled,
 .priority-editors.disabled {
   opacity: 0.72;
@@ -1436,16 +1416,6 @@ html.resize-fallback .shell[data-view="config"] {
 
   .priority-row {
     grid-template-columns: 1fr;
-  }
-
-  .role-order-editor {
-    width: 100%;
-    justify-items: start;
-  }
-
-  .role-order-track,
-  .role-order-detail {
-    justify-self: start;
   }
 
   .priority-master {
